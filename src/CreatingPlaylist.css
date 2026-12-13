@@ -1,0 +1,216 @@
+.CreatingPlaylist {
+    min-height: 100vh;
+    max-width: 430px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    padding-bottom: 10px;
+
+}
+
+.title {
+    margin: 0 4px;
+    font-family: 'Poppins', 'TikTok Sans', sans-serif;
+    font-weight: 800;
+    font-size: 30px;
+}
+
+.tripBox {
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid rgb(65, 65, 69);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-bottom: 8px;
+}
+
+.route {
+    display: flex;
+    gap: 12px;
+}
+
+.routeLine {
+    width: 12px;
+    padding-top: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.dotStart,
+.dotEnd {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    box-sizing: border-box;
+}
+
+.dotStart {
+    border: 2px solid white;
+}
+
+.dotEnd {
+    background-color: white;
+}
+
+.dashes {
+    width: 2px;
+    height: 44px;
+    background: repeating-linear-gradient(rgb(65, 65, 69) 0 4px, transparent 4px 8px);
+}
+
+.routeInputs {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tripInput {
+    width: 100%;
+    min-height: 46px;
+    box-sizing: border-box;
+    padding: 0 10px;
+    border-radius: 12px;
+    border: 1px solid rgb(65, 65, 69);
+    background: black;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+}
+
+.tripInput:focus {
+    outline: none;
+    border-color: white;
+}
+
+.modes {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+}
+
+.modeButton {
+    min-height: 56px;
+    border-radius: 8px;
+    background-color: black;
+    color: grey;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border: 1px solid rgb(65, 65, 69);
+}
+
+.modeButton.selected {
+    background: white;
+    color: black;
+}
+
+.modeIcon {
+    width: 22px;
+    height: 22px;
+}
+
+.rideTime {
+    padding-top: 8px;
+    border-top: 1px solid rgb(65, 65, 69);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.rideLabel {
+    font-size: 14px;
+    color: grey;
+}
+
+.rideValue {
+    font-family: 'Poppins', 'TikTok Sans', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+}
+
+.genreBox {
+    padding: 16px;
+    padding-top: 12px;
+    border-radius: 10px;
+    border: 1px solid rgb(65, 65, 69);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 16px;
+    margin-bottom: 5px;
+
+}
+
+.genreHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.genreHeader h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.genreHeader span {
+    font-size: 13px;
+    color: grey;
+}
+
+.genres {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.genreButton {
+    min-height: 36px;
+    padding: 0 8px;
+    border-radius: 10px;
+    border: 1px solid rgb(65, 65, 69);
+    background: transparent;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.genreButton.selected {
+    background-color: white;
+    border-color: white;
+    color: black;
+}
+
+.createButton {
+    padding: 15px;
+    border: none;
+    border-radius: 999px;
+    background: white;
+    color: black;
+    font-family: 'Inter', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.createButton:disabled {
+    background-color: rgb(38, 38, 39);
+    color: rgb(98, 98, 108);
+    cursor: default;
+}

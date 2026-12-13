@@ -1,0 +1,74 @@
+.OpeningScreen {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  position: relative;
+}
+
+.SpotifyContinue {
+  all: unset;
+  position: absolute;
+  bottom: 48px;
+  left: 24px;
+  right: 24px;
+  max-width: 300px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 7px;
+  border-radius: 999px;
+  background-color: white;
+  color: black;
+  font-family: 'Inter', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.SpotifyLogo {
+  width: 36px;
+}
+
+.logo {
+  width: 72px;
+  padding-top: 40px;
+  padding-right: 40px;
+  padding-bottom: 5px;
+  padding-left: 40px;
+  background: radial-gradient(circle 36px at 72px 94px,
+      rgba(255, 255, 255, 1) 0%,
+      transparent 65%);
+}
+
+.logoName {
+  font-size: 24px;
+}
+
+.appStuff {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  justify-content: center;
+  align-items: center;
+
+}
+
+.logoName,
+.description {
+  font-family: 'TikTok Sans', sans-serif;
+  font-weight: 900;
+  color: white;
+}
+
+.description {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: white;
+}

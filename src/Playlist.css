@@ -1,0 +1,302 @@
+.Playlist {
+    max-width: 430px;
+    height: 100vh;
+    margin: 0 auto;
+    box-sizing: border-box;
+    padding: 16px;
+    padding-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    padding-bottom: 10px;
+}
+
+.backButton {
+    width: fit-content;
+    margin-left: -13px;
+    border: none;
+    background: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.songLength {
+    margin-right: 8px;
+}
+
+.backIcon {
+    width: 22px;
+    height: 22px;
+}
+
+.playlistHeader {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.cover {
+    width: 92px;
+    height: 92px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    padding: 10px;
+    padding-bottom: 2px;
+    border-radius: 16px;
+    background-color: #00E64D;
+    color: black;
+    display: flex;
+    align-items: flex-end;
+    font-family: 'Poppins', 'TikTok Sans', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+}
+
+.headerText {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.headerText h1 {
+    margin: 0;
+    font-family: 'Poppins', 'TikTok Sans', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    line-height: 1.15;
+}
+
+.headerText p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.4;
+    color: grey;
+}
+
+.timeBox {
+    padding: 14px;
+    border-radius: 12px;
+    background: black;
+    border: 1px solid rgb(65, 65, 69);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.timeRow {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+}
+
+.timeRow.small {
+    font-size: 12px;
+    color: grey;
+}
+
+.totalSongs {
+    color: grey;
+}
+
+.minutes {
+    font-weight: 600;
+    color: #00E64D;
+}
+
+.timeBar {
+    height: 6px;
+    border-radius: 999px;
+    background-color: #00E64D;
+}
+
+.songListBox {
+    flex: 1 1 0;
+    position: relative;
+    overflow: hidden;
+}
+
+
+.songList {
+    height: 100%;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 4px 0 0px;
+    padding-bottom: 0px;
+}
+
+.songRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0px;
+    border-bottom: 1px solid rgb(65, 65, 69);
+}
+
+.songRow:first-child {
+    border-top: 1px solid rgb(65, 65, 69);
+}
+
+.songNumber {
+    width: 16px;
+    font-size: 13px;
+    color: grey;
+    text-align: right;
+}
+
+.albumArt {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.albumArt.placeholder {
+    background: #26262C;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.noteIcon {
+    width: 18px;
+    height: 18px;
+}
+
+.songText {
+    flex-grow: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.songTitle {
+    font-size: 15px;
+    font-weight: 500;
+    overflow: hidden;
+}
+
+.songArtist,
+.songLength {
+    font-size: 13px;
+    color: grey;
+}
+
+
+.buttonsBox {
+    position: relative;
+    display: flex;
+    gap: 10px;
+}
+
+.saveButton,
+.spotifyButton {
+    flex: 1 1 0;
+    min-height: 50px;
+    box-sizing: border-box;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-family: 'Inter', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+    text-decoration: none;
+}
+
+.saveButton {
+    background-color: white;
+    color: black;
+    border: none;
+}
+
+
+.spotifyButton {
+    border: none;
+    background: white;
+    color: black;
+    white-space: nowrap;
+}
+
+.spotifyLogo {
+    width: 36px;
+    height: 36px;
+}
+
+.savedPopup {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(100% + 10px);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: white;
+    color: black;
+    animation: toastIn 0.2s ease-out;
+}
+
+.savedText {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+.savedView {
+    padding: 4px 0 4px 12px;
+    border: none;
+    background: none;
+    color: #00E64D;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+.saveButton.saved {
+    background: #00E64D;
+    color: black;
+}
+
+
+.savedCircle {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #00E64D;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.savedCheckIcon {
+    width: 12px;
+    height: 12px;
+}

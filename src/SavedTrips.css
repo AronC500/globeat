@@ -1,0 +1,142 @@
+.SavedTrips {
+    height: 100vh;
+    margin: 0 auto;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: black;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    padding: 17px;
+
+}
+
+.savedHeader {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-bottom: 0px;
+
+}
+
+.savedHeader h1 {
+    margin: 0;
+    font-family: 'Poppins', 'TikTok Sans', sans-serif;
+    font-weight: 800;
+    font-size: 30px;
+}
+
+.savedHeader p {
+    margin: 0px;
+    font-size: 14px;
+    color: grey;
+}
+
+.searchBar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 0 14px;
+    border-radius: 14px;
+    background: black;
+    border: 1px solid rgb(65, 65, 69);
+    cursor: text;
+}
+
+.searchBar input {
+    flex-grow: 1;
+    min-width: 0;
+    align-self: stretch;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+}
+
+.searchBar input:focus {
+    outline: none;
+}
+
+.hint {
+    margin: 0px;
+    font-size: 13px;
+    color: grey;
+}
+
+.tripList {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.tripRow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-bottom: 1px solid rgb(65, 65, 69);
+    background: none;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    text-align: left;
+    cursor: pointer;
+}
+
+.tripRow:first-child {
+    border-top: 1px solid rgb(65, 65, 69);
+}
+
+.mode {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background-color: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgb(65, 65, 69);
+
+}
+
+.tripText {
+    flex-grow: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.tripRoute {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.tripInfo {
+    font-size: 13px;
+    color: grey;
+}
+
+.tripTime {
+    color: #00E64D;
+}
+
+.tripModeIcon {
+    width: 24px;
+}
+
+.searchIcon {
+    width: 20px;
+}
+
+.rowArrow {
+    width: 24px;
+}

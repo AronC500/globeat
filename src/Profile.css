@@ -1,0 +1,215 @@
+.Profile {
+    height: 100vh;
+    box-sizing: border-box;
+    padding: 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+
+}
+
+
+.profileTitle {
+    margin: 0;
+    font-family: 'Poppins', 'TikTok Sans', sans-serif;
+    font-weight: 800;
+    font-size: 30px;
+}
+
+.userBox {
+    border-radius: 10px;
+    background-color: black;
+    border: 1px solid rgb(65, 65, 69);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.userBox .userRow {
+    padding: 14px;
+}
+
+.tripsSection {
+    padding: 10px 14px;
+    border-top: 1px solid rgb(65, 65, 69);
+}
+
+.tripsInfo {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+}
+
+.tripsLabel {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.tripsCount {
+    font-size: 14px;
+    color: grey;
+}
+
+.tripsBar {
+    height: 6px;
+    border-radius: 999px;
+    background: #26262C;
+    overflow: hidden;
+}
+
+.tripsFill {
+    height: 100%;
+    border-radius: 999px;
+    background: #00E64D;
+}
+
+.tripsReset {
+    margin: 8px 0 0;
+    font-size: 13px;
+    color: grey;
+}
+
+.userRow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: white;
+    color: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', 'TikTok Sans', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+}
+
+.userText {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.userNameRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.planBadge {
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid rgb(65, 65, 69);
+    background: black;
+    color: grey;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.userName {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.userSub {
+    font-size: 13px;
+    color: grey;
+}
+
+.premiumBox {
+    flex-shrink: 0;
+    padding: 15px;
+    border-radius: 10px;
+    background: black;
+    border: 1px solid rgb(65, 65, 69);
+    display: flex;
+    flex-direction: column;
+}
+
+.planLabel {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.planPrice {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+}
+
+.priceNumber {
+    font-family: 'Poppins', 'TikTok Sans', sans-serif;
+    font-weight: 800;
+    font-size: 28px;
+}
+
+.priceNote {
+    font-size: 14px;
+    color: grey;
+}
+
+.featureList {
+    margin: 0;
+    padding: 12px 0 0;
+    border-top: 1px solid rgb(65, 65, 69);
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.featureList li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+}
+
+.getPremiumButton {
+    margin-top: 24px;
+    border: none;
+    border-radius: 999px;
+    background: white;
+    color: black;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 14px 0px;
+}
+
+.logOutButton {
+    flex-shrink: 0;
+    margin-top: auto;
+    width: 100%;
+    padding: 14px 0px;
+    border-radius: 999px;
+    border: 1px solid red;
+    background-color: red;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.checkIcon {
+    width: 18px;
+    height: 18px;
+}
+
+.planBadge.premium {
+    border: none;
+    background: linear-gradient(90deg, #F7D774, #E0A526);
+    color: black;
+}
