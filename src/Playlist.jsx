@@ -1,26 +1,30 @@
 import { useState } from "react";
 import "./Playlist.css";
+import { createYouTubePlaylist } from "./youtube.js";
 
 const Songs = [
-    { title: "Choosin' Texas", artist: "Ella Langley", length: "3:52", image: "" },
-    { title: "Man I Need", artist: "Olivia Dean", length: "3:04", image: "" },
-    { title: "I Just Might", artist: "Bruno Mars", length: "3:33", image: "" },
-    { title: "So Easy (To Fall In Love)", artist: "Olivia Dean", length: "2:49", image: "" },
-    { title: "The Fate of Ophelia", artist: "Taylor Swift", length: "3:46", image: "" },
-    { title: "End of Beginning", artist: "Djo", length: "2:39", image: "" },
-    { title: "Aperture", artist: "Harry Styles", length: "5:11", image: "" },
-    { title: "Stateside", artist: "PinkPantheress & Zara Larsson", length: "3:04", image: "" },
-    { title: "The Great Divide", artist: "Noah Kahan", length: "5:17", image: "" },
-    { title: "Swim", artist: "BTS", length: "2:39", image: "" },
-    { title: "Drop Dead", artist: "Olivia Rodrigo", length: "3:44", image: "" },
-    { title: "Risk It All", artist: "Bruno Mars", length: "3:24", image: "" },
-    { title: "Golden", artist: "HUNTR/X", length: "3:14", image: "" },
-    { title: "Ordinary", artist: "Alex Warren", length: "3:06", image: "" },
-    { title: "Back to Friends", artist: "Sombr", length: "3:19", image: "" },
-    { title: "Daisies", artist: "Justin Bieber", length: "2:56", image: "" },
+    { title: "Empire State Of Mind", artist: "JAY-Z & Alicia Keys", length: "4:36", image: "", youtubeId: "_ydMlTassYc", genres: ["Hip-hop", "Pop"] },
+    { title: "Juicy", artist: "The Notorious B.I.G.", length: "5:02", image: "", youtubeId: "7Y8VPQcPHhY", genres: ["Hip-hop"] },
+    { title: "N.Y. State of Mind", artist: "Nas", length: "4:54", image: "", youtubeId: "izhKFB0_2w0", genres: ["Hip-hop"] },
+    { title: "Bodak Yellow", artist: "Cardi B", length: "3:43", image: "", youtubeId: "vkGp69seHcc", genres: ["Hip-hop"] },
+    { title: "No Sleep Till Brooklyn", artist: "Beastie Boys", length: "4:07", image: "", youtubeId: "9b9-S5EB0mw", genres: ["Hip-hop", "Rock"] },
+    { title: "Munch (Feelin' U)", artist: "Ice Spice", length: "1:44", image: "", youtubeId: "pfN3bLbco04", genres: ["Hip-hop"] },
+    { title: "Welcome To New York", artist: "Taylor Swift", length: "3:32", image: "", youtubeId: "RvYysauPsMc", genres: ["Pop"] },
+    { title: "New York City", artist: "The Chainsmokers", length: "3:09", image: "", youtubeId: "wtvSOLKm8V4", genres: ["Electronic", "Pop"] },
+    { title: "Empire State of Mind (Part II)", artist: "Alicia Keys", length: "3:36", image: "", youtubeId: "_W44NZvHc9I", genres: ["R&B", "Pop"] },
+    { title: "Real Love", artist: "Mary J. Blige", length: "4:30", image: "", youtubeId: "nXiBUgOzgVQ", genres: ["R&B"] },
+    { title: "On Broadway", artist: "The Drifters", length: "2:59", image: "", youtubeId: "5XtYvR8ryj8", genres: ["Soul / Funk", "R&B"] },
+    { title: "Native New Yorker", artist: "Odyssey", length: "5:26", image: "", youtubeId: "hGVEExb1YMI", genres: ["Soul / Funk"] },
+    { title: "Theme From New York, New York", artist: "Frank Sinatra", length: "3:26", image: "", youtubeId: "gFwuHsra6Oc", genres: ["Jazz"] },
+    { title: "Take the \"A\" Train", artist: "Duke Ellington", length: "2:55", image: "", youtubeId: "-JhdxgV99Mc", genres: ["Jazz"] },
+    { title: "Autumn In New York", artist: "Billie Holiday", length: "3:44", image: "", youtubeId: "r9PYx9T80J4", genres: ["Jazz"] },
+    { title: "Last Nite", artist: "The Strokes", length: "3:13", image: "", youtubeId: "Bn-lcvrMOlc", genres: ["Rock", "Indie"] },
+    { title: "Walk On the Wild Side", artist: "Lou Reed", length: "4:12", image: "", youtubeId: "Qu6F-mMAQhk", genres: ["Rock"] },
+    { title: "New York State of Mind", artist: "Billy Joel", length: "6:03", image: "", youtubeId: "LnGMcxWmtRA", genres: ["Rock", "Pop", "Jazz"] },
+    { title: "New York, I Love You but You're Bringing Me Down", artist: "LCD Soundsystem", length: "5:35", image: "", youtubeId: "c5kM3iwYVi0", genres: ["Indie", "Electronic"] },
+    { title: "Vivir Mi Vida", artist: "Marc Anthony", length: "4:12", image: "", youtubeId: "79OxD7KNlYw", genres: ["Latin"] },
+    { title: "Obsesión", artist: "Aventura", length: "4:12", image: "", youtubeId: "IRsUlb-Jc3s", genres: ["Latin"] },
 ];
-
-const SpotifyLink = "https://open.spotify.com/playlist/YOUR_PLAYLIST_ID";
 
 function formatMinutes(total) {
     const hours = Math.floor(total / 60);
@@ -55,26 +59,23 @@ function shuffle(list) {
     return copy;
 }
 
-export function pickSongs(minutes) {
+export function pickSongs(minutes, genres) {
+    const picked = genres;
+    const matches = Songs.filter((song) => song.genres.some((genre) => picked.includes(genre)));
+    const others = Songs.filter((song) => !matches.includes(song));
+    const order = [...shuffle(matches), ...shuffle(others)];
     const target = minutes * 60;
-    const order = shuffle(Songs);
-    const picked = [];
+    const playlist = [];
     let total = 0;
     let i = 0;
 
     while (total < target) {
         const song = order[i % order.length];
-        const length = toSeconds(song.length);
-
-        picked.push(song);
-        total += length;
+        playlist.push(song);
+        total += toSeconds(song.length);
         i++;
-
-        if (total > target) {
-            break;
-        }
     }
-    return picked;
+    return playlist;
 }
 
 function totalMinutes(songs) {
@@ -88,6 +89,14 @@ function totalMinutes(songs) {
 function Playlist({ trip, onBack, onSave, onUnsave, onViewSaved, isSaved }) {
     const saved = isSaved;
     const [showPopup, setShowPopup] = useState(false);
+    const [making, setMaking] = useState(false);
+    const [youtubeLink, setYoutubeLink] = useState(null);
+
+    const from = trip?.from;
+    const to = trip?.to;
+    const songs = trip.songs;
+    const minutes = totalMinutes(songs);
+    const genres = trip.genres;
 
     function handleSave() {
         if (saved) {
@@ -100,22 +109,26 @@ function Playlist({ trip, onBack, onSave, onUnsave, onViewSaved, isSaved }) {
         setTimeout(() => setShowPopup(false), 5000);
     }
 
-    const from = trip?.from;
-    const to = trip?.to;
-    const songs = trip.songs;
-    const minutes = totalMinutes(songs);
+    async function saveToYouTube() {
+        setMaking(true);
+        const link = await createYouTubePlaylist(
+            `gloBeat: ${from} -> ${to}`, `${songs.length} songs for your ${trip.rideTime} ride!`, songs
+        );
+        setMaking(false);
+        setYoutubeLink(link);
+    }
 
     return (
         <div className="Playlist">
             <button className="backButton" onClick={onBack}>
-                <img className="backIcon" src="/WhiteBack.png" alt="" />
+                <img className="backIcon" src="WhiteBack.png" alt="" />
             </button>
 
             <div className="playlistHeader">
-                <div className="cover">Pop</div>
+                <div className="cover">{genres[0]}</div>
                 <div className="headerText">
-                    <h1>Times Square</h1>
-                    <p>Inspired by the energy of the city that never sleeps.</p>
+                    <h1>{to}</h1>
+                    <p>A {genres.join(", ")} mix inspired by {to}.</p>
                 </div>
             </div>
 
@@ -138,7 +151,7 @@ function Playlist({ trip, onBack, onSave, onUnsave, onViewSaved, isSaved }) {
                             <span className="songNumber">{index + 1}</span>
                             {song.image ? <img className="albumArt" src={song.image} alt="" /> :
                                 <div className="albumArt placeholder">
-                                    <img className="noteIcon" src="/GrayNote.png" alt="" />
+                                    <img className="noteIcon" src="GrayNote.png" alt="" />
                                 </div>
                             }
                             <div className="songText">
@@ -156,7 +169,7 @@ function Playlist({ trip, onBack, onSave, onUnsave, onViewSaved, isSaved }) {
                     <div className="savedPopup">
                         <span className="savedText">
                             <span className="savedCircle">
-                                <img className="savedCheckIcon" src="/BlackCheck.png" alt="" />
+                                <img className="savedCheckIcon" src="BlackCheck.png" alt="" />
                             </span>
                             Saved to your trips
                         </span>
@@ -169,10 +182,16 @@ function Playlist({ trip, onBack, onSave, onUnsave, onViewSaved, isSaved }) {
                 <button className={saved ? "saveButton saved" : "saveButton"} onClick={handleSave} >
                     {saved ? "Saved" : "Save trip"}
                 </button>
-                <a className="spotifyButton" href={SpotifyLink} target="_blank" rel="noreferrer">
-                    <img className="spotifyLogo" src="/spotifyLogo.png" alt="" />
-                    Open in Spotify
-                </a>
+
+                {youtubeLink ? (
+                    <a className="youtubeeButton" href={youtubeLink} target="_blank" rel="noreferrer">
+                        Open on YouTube
+                    </a>
+                ) : (
+                    <button className="youtubeeButton" onClick={saveToYouTube} disabled={making}>
+                        {making ? "Creating..." : "Save to YouTube"}
+                    </button>
+                )}
             </div>
         </div>
     );

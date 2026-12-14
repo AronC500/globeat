@@ -19,7 +19,7 @@ function TabBar({ active, onChange }) {
                     >
                         <img
                             className="tabIcon"
-                            src={isActive ? `/White${tab.icon}.png` : `/Gray${tab.icon}.png`}
+                            src={isActive ? `White${tab.icon}.png` : `Gray${tab.icon}.png`}
                         />
                         <span>{tab.label}</span>
                     </button>

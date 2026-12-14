@@ -6,6 +6,7 @@ import SavedTrips from "./SavedTrips.jsx";
 import TabBar from "./TabBar.jsx";
 import Profile from "./Profile.jsx";
 import OutOfTripsPopup from "./OutOfTripsPopup.jsx";
+import Privacy from "./Privacy.jsx";
 import './App.css'
 
 const FreeTrips = 3;
@@ -28,7 +29,7 @@ function App() {
     }
 
     function makePlaylist(newTrip) {
-        setTrip({ ...newTrip, songs: pickSongs(rideMinutes(newTrip.rideTime)) });
+        setTrip({ ...newTrip, songs: pickSongs(rideMinutes(newTrip.rideTime), newTrip.genres) });
         setTripTab("playlist");
         setScreen("playlist");
     }
@@ -41,78 +42,84 @@ function App() {
         }
     }
 
-    return (
-        screen === "creatingPlaylist" ? (
-            <div className="pageOverlay">
-                <CreatingPlaylist
-                    savedTrip={trip}
-                    currentTripInfo={setTrip}
-                    onCreatePlaylist={(newTrip) => {
-                        if (!isPremium && tripsUsed >= FreeTrips) {
-                            setShowOutOfTrips(true);
-                            return;
-                        }
-                        if (!isPremium) {
-                            setTripsUsed(tripsUsed + 1);
-                        }
-                        makePlaylist(newTrip);
-                    }}
-                />
-                <TabBar active="creatingPlaylist" onChange={newScreen} />
+    const showPrivacy = new URLSearchParams(window.location.search).has("privacy");
 
-                {showOutOfTrips && (
-                    <OutOfTripsPopup
-                        freeTrips={FreeTrips}
-                        onClose={() => setShowOutOfTrips(false)}
-                        onUpgrade={() => {
-                            setIsPremium(true);
-                            setShowOutOfTrips(false);
-                            makePlaylist(trip);
+    return (
+        showPrivacy ? (
+            <div className="pageOverlay">
+                <Privacy />
+            </div>) :
+            screen === "creatingPlaylist" ? (
+                <div className="pageOverlay">
+                    <CreatingPlaylist
+                        savedTrip={trip}
+                        currentTripInfo={setTrip}
+                        onCreatePlaylist={(newTrip) => {
+                            if (!isPremium && tripsUsed >= FreeTrips) {
+                                setShowOutOfTrips(true);
+                                return;
+                            }
+                            if (!isPremium) {
+                                setTripsUsed(tripsUsed + 1);
+                            }
+                            makePlaylist(newTrip);
                         }}
                     />
-                )}
-            </div>
-        ) : screen === "playlist" ? (
-            <div className="pageOverlay">
-                <Playlist
-                    trip={trip}
-                    isSaved={savedTrips.includes(trip)}
-                    onBack={() => {
-                        setTripTab("creatingPlaylist");
-                        setScreen("creatingPlaylist");
-                    }}
-                    onSave={saveTrip}
-                    onUnsave={removeTrip}
-                    onViewSaved={() => setScreen("saved")}
-                />
-                <TabBar active="creatingPlaylist" onChange={newScreen} />
-            </div>
-        ) : screen === "saved" ? (
-            <div className="pageOverlay">
-                <SavedTrips
-                    trips={savedTrips}
-                    SelectTrip={(savedTrip) => {
-                        setTrip(savedTrip);
-                        setTripTab("creatingPlaylist");
-                        setScreen("creatingPlaylist");
-                    }}
-                />
-                <TabBar active="saved" onChange={newScreen} />
-            </div>
-        ) : screen === "profile" ? (
-            <div className="pageOverlay">
-                <Profile
-                    tripsUsed={tripsUsed}
-                    freeTrips={FreeTrips}
-                    onLogOut={() => setScreen("opening")}
-                    isPremium={isPremium}
-                    onUpgrade={() => setIsPremium(true)}
-                />
-                <TabBar active="profile" onChange={newScreen} />
-            </div>
-        ) : (
-            <OpeningScreen onClick={() => setScreen("creatingPlaylist")} />
-        )
+                    <TabBar active="creatingPlaylist" onChange={newScreen} />
+
+                    {showOutOfTrips && (
+                        <OutOfTripsPopup
+                            freeTrips={FreeTrips}
+                            onClose={() => setShowOutOfTrips(false)}
+                            onUpgrade={() => {
+                                setIsPremium(true);
+                                setShowOutOfTrips(false);
+                                makePlaylist(trip);
+                            }}
+                        />
+                    )}
+                </div>
+            ) : screen === "playlist" ? (
+                <div className="pageOverlay">
+                    <Playlist
+                        trip={trip}
+                        isSaved={savedTrips.includes(trip)}
+                        onBack={() => {
+                            setTripTab("creatingPlaylist");
+                            setScreen("creatingPlaylist");
+                        }}
+                        onSave={saveTrip}
+                        onUnsave={removeTrip}
+                        onViewSaved={() => setScreen("saved")}
+                    />
+                    <TabBar active="creatingPlaylist" onChange={newScreen} />
+                </div>
+            ) : screen === "saved" ? (
+                <div className="pageOverlay">
+                    <SavedTrips
+                        trips={savedTrips}
+                        SelectTrip={(savedTrip) => {
+                            setTrip(savedTrip);
+                            setTripTab("creatingPlaylist");
+                            setScreen("creatingPlaylist");
+                        }}
+                    />
+                    <TabBar active="saved" onChange={newScreen} />
+                </div>
+            ) : screen === "profile" ? (
+                <div className="pageOverlay">
+                    <Profile
+                        tripsUsed={tripsUsed}
+                        freeTrips={FreeTrips}
+                        onLogOut={() => setScreen("opening")}
+                        isPremium={isPremium}
+                        onUpgrade={() => setIsPremium(true)}
+                    />
+                    <TabBar active="profile" onChange={newScreen} />
+                </div>
+            ) : (
+                <OpeningScreen onClick={() => setScreen("creatingPlaylist")} />
+            )
     );
 }
 

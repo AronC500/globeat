@@ -2,11 +2,11 @@ import { useState } from "react";
 import "./SavedTrips.css";
 
 const ModeIcons = {
-    Subway: "/subway.png",
-    Bus: "/bus.png",
-    Walk: "/walking.png",
-    Bike: "/bike.png",
-    Car: "/car.png",
+    Subway: "subway.png",
+    Bus: "bus.png",
+    Walk: "walking.png",
+    Bike: "bike.png",
+    Car: "car.png",
 };
 
 function SavedTrips({ trips, SelectTrip }) {
@@ -34,7 +34,7 @@ function SavedTrips({ trips, SelectTrip }) {
             </div>
 
             <label className="searchBar">
-                <img className="searchIcon" src="/GraySearch.png" alt="" />
+                <img className="searchIcon" src="GraySearch.png" alt="" />
                 <input
                     placeholder="Search trips"
                     value={query}
@@ -60,7 +60,7 @@ function SavedTrips({ trips, SelectTrip }) {
                                 {trip.genres[0]} playlist · <span className="tripTime">{trip.rideTime}</span>
                             </span>
                         </span>
-                        <img className="rowArrow" src="/GrayArrow.png" alt="" />
+                        <img className="rowArrow" src="GrayArrow.png" alt="" />
                     </button>
                 ))}
             </div>

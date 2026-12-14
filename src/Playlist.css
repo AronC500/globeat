@@ -195,7 +195,7 @@
 }
 
 .saveButton,
-.spotifyButton {
+.youtubeeButton {
     flex: 1 1 0;
     min-height: 50px;
     box-sizing: border-box;
@@ -219,17 +219,14 @@
 }
 
 
-.spotifyButton {
+.youtubeeButton {
     border: none;
     background: white;
     color: black;
     white-space: nowrap;
 }
 
-.spotifyLogo {
-    width: 36px;
-    height: 36px;
-}
+
 
 .savedPopup {
     position: absolute;

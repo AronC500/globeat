@@ -23,7 +23,7 @@ function Profile({ name = "Aron Chen", tripsUsed = 0, freeTrips = 3, isPremium =
                                 <span className="planBadge">Free plan</span>
                             }
                         </span>
-                        <span className="userSub">Connected to Spotify</span>
+                        <span className="userSub">Connected to Youtube</span>
                     </div>
                 </div>
 
@@ -55,7 +55,7 @@ function Profile({ name = "Aron Chen", tripsUsed = 0, freeTrips = 3, isPremium =
                     <ul className="featureList">
                         {PremiumFeatures.map((feature) => (
                             <li key={feature}>
-                                <img className="checkIcon" src="/WhiteCheck.png" alt="" />
+                                <img className="checkIcon" src="WhiteCheck.png" alt="" />
                                 {feature}
                             </li>
                         ))}

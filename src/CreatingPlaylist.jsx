@@ -8,11 +8,11 @@ const Genres = [
 ];
 
 const Modes = [
-    { type: "Subway", time: "30 min", icon: "/subway.png" },
-    { type: "Bus", time: "1 hr", icon: "/bus.png" },
-    { type: "Walk", time: "2 hr 30 min", icon: "/walking.png" },
-    { type: "Bike", time: "50 min", icon: "/bike.png" },
-    { type: "Car", time: "25 min", icon: "/car.png" },
+    { type: "Subway", time: "30 min", icon: "subway.png" },
+    { type: "Bus", time: "1 hr", icon: "bus.png" },
+    { type: "Walk", time: "2 hr 30 min", icon: "walking.png" },
+    { type: "Bike", time: "50 min", icon: "bike.png" },
+    { type: "Car", time: "25 min", icon: "car.png" },
 ];
 
 function CreatingPlaylist({ onCreatePlaylist, savedTrip, currentTripInfo }) {
