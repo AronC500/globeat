@@ -38,6 +38,7 @@ export async function createYouTubePlaylist(title, description, songs) {
         }
     );
     if (!youtubeReq.ok) {
+        console.log(await youtubeReq.text());
         return null;
     }
     const playlist = await youtubeReq.json();

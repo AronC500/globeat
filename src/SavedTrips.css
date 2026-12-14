@@ -9,6 +9,8 @@
     color: white;
     font-family: 'Inter', sans-serif;
     padding: 17px;
+    width: 100%;
+    max-width: 430px;
 
 }
 

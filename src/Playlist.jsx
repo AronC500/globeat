@@ -35,6 +35,16 @@ const Songs = [
     { title: "New York, I Love You but You're Bringing Me Down", artist: "LCD Soundsystem", length: "5:35", image: "", youtubeId: "c5kM3iwYVi0", genres: ["Indie", "Electronic"] },
     { title: "Vivir Mi Vida", artist: "Marc Anthony", length: "4:12", image: "", youtubeId: "79OxD7KNlYw", genres: ["Latin"] },
     { title: "Obsesión", artist: "Aventura", length: "4:12", image: "", youtubeId: "IRsUlb-Jc3s", genres: ["Latin"] },
+    { title: "Big Poppa", artist: "The Notorious B.I.G.", length: "4:12", image: "", youtubeId: "o3W8vEhC8ec", genres: ["Hip-hop"] },
+    { title: "The World Is Yours", artist: "Nas", length: "4:50", image: "", youtubeId: "OtcgB5wMknQ", genres: ["Hip-hop"] },
+    { title: "Protect Ya Neck", artist: "Wu-Tang Clan", length: "4:52", image: "", youtubeId: "Xvbb7F2CCOU", genres: ["Hip-hop"] },
+    { title: "New York", artist: "Ja Rule, Fat Joe & Jadakiss", length: "4:21", image: "", youtubeId: "jql6cfq6Fo4", genres: ["Hip-hop"] },
+    { title: "Hey Ma", artist: "Cam'ron", length: "5:00", image: "", youtubeId: "iG6BKKPxO30", genres: ["Hip-hop"] },
+    { title: "Autumn In New York", artist: "Frank Sinatra", length: "4:37", image: "", youtubeId: "AMeSSsZewMA", genres: ["Jazz"] },
+    { title: "Stompin' At The Savoy", artist: "Ella Fitzgerald & Louis Armstrong", length: "5:12", image: "", youtubeId: "GwwHepK6BXw", genres: ["Jazz"] },
+    { title: "Echoes Of Harlem", artist: "Duke Ellington", length: "3:10", image: "", youtubeId: "GFDzPv86DBU", genres: ["Jazz"] },
+    { title: "52nd Street Theme", artist: "Bud Powell", length: "2:50", image: "", youtubeId: "4OCDK2L4N14", genres: ["Jazz"] },
+    { title: "Broadway", artist: "Count Basie", length: "2:58", image: "", youtubeId: "X032TWlU62A", genres: ["Jazz"] },
 ];
 function formatMinutes(total) {
     const hours = Math.floor(total / 60);

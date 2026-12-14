@@ -6,7 +6,7 @@ const PremiumFeatures = [
     "Early access to new features",
 ];
 
-function Profile({ name = "Aron Chen", tripsUsed = 0, freeTrips = 3, isPremium = false, onUpgrade, onLogOut }) {
+function Profile({ name = "User1", tripsUsed = 0, freeTrips = 3, isPremium = false, onUpgrade, onLogOut }) {
     const tripsLeft = freeTrips - tripsUsed;
     return (
         <div className="Profile">
